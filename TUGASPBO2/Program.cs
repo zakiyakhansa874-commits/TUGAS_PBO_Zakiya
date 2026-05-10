@@ -101,11 +101,11 @@
         public Magang(string nama, double gaji, int durasi, double tunjangan) : base(nama, gaji, durasi, tunjangan) { }
         public void Belajar()
         {
-            Console.WriteLine($"Freelancer {Nama} sedang mengerjakan proyek.");
+            Console.WriteLine($"Pegawai magang {Nama} sedang mengerjakan proyek.");
         }
         public override void InfoKaryawan()
         {
-            Console.WriteLine($"[FREELANCER] Nama: {Nama} | Gaji: {Gaji} | Durasi: {Durasi} bulan");
+            Console.WriteLine($"[MAGANG] Nama: {Nama} | Gaji: {Gaji} | Durasi: {Durasi} bulan");
         }
     }
     class Freelancer : Kontrak
@@ -152,20 +152,18 @@
             Staff s1 = new Staff("Budi", 5000000, 1000000);
             Magang m2 = new Magang("Zaki", 7000000, 45, 5000000);
             Freelancer f1 = new Freelancer("Mirza", 6000000, 90, 6000000);
-
+            Karyawan k = new Staff("Bi", 5000000, 1000000);
+            k.Kerja();
             p.TambahKaryawan(m1);
             p.TambahKaryawan(s1);
             p.TambahKaryawan(m2);
             p.TambahKaryawan(f1);
 
-            p.DaftarKaryawan();
 
-            // Test method khusus tiap kelas
-            m1.Memimpin();
+            p.DaftarKaryawan();
+            m1.Memimpin(); 
             s1.KerjakanTugas();
-            
             f1.AmbilProyek();
-            
             f1.CekKontrak();
         }
     }
